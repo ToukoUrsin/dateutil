@@ -103,9 +103,16 @@ PARSER_TEST_CASES = [
 assert len(set([x[0] for x in PARSER_TEST_CASES])) == len(PARSER_TEST_CASES)
 
 
+class _FixedYearParserInfo(parserinfo):
+    def __init__(self):
+        super().__init__()
+        self._year = 2000
+        self._century = 2000
+
+
 @pytest.mark.parametrize("parsable_text,expected_datetime,assertion_message", PARSER_TEST_CASES)
 def test_parser(parsable_text, expected_datetime, assertion_message):
-    assert parse(parsable_text) == expected_datetime, assertion_message
+    assert parse(parsable_text, parserinfo=_FixedYearParserInfo()) == expected_datetime, assertion_message
 
 
 # Parser test cases using datetime(2003, 9, 25) as a default.
